@@ -16,7 +16,7 @@
 
 ## Chưa nghiệm thu
 
-Publication candidate8baba5e pushed/main remote SHA matched. Hosted CI46380805384 failed preview fixture200 expectation (actual404) on Windows runner. Root check based on realpath string equality was too restrictive for alternate Windows path spellings; replaced with lstat link checks for every ancestor, preserving junction rejection. This repair must pass rerun before reporting CI green.
+Publication candidate8baba5e pushed/main remote SHA matched. Hosted CI46380805384 failed preview fixture200 expectation (actual404) on Windows runner. Root check based on realpath string equality was too restrictive for alternate Windows path spellings; replaced with lstat link checks for every ancestor, preserving junction rejection. Repaircdb0824 passed full local regression and hosted run46381092295 (offline, npm ci/SDK, kit/upload). Kit126 hashes rechecked after extraction. Final preview restarted from repaired source: Chrome52822 opened,7+7=14 via Enter returned Chính xác, reset progress value0. Captured game console errors empty. Candidate is published, not a production/3D release.
 
 Final Chrome QA: native DevTools Responsive400×793, cả report mở trace và Agent panel có innerWidth400/scrollWidth400; checkbox thao tác bằng Space, navigation bằng Enter. Viewport capability ban đầu không có hiệu lực nên không dùng kết quả override làm bằng chứng. Native Network thấy api/state200. CUA captured errors rỗng, nhưng native console có3CSP errors từ codex.js chèn data:image cursor; giữ CSP, không tuyên bố toàn bộ console sạch. Đã khôi phục desktop và đóng DevTools.
 

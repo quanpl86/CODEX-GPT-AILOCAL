@@ -19,7 +19,7 @@ Mục tiêu: vận hành HUB single-user Windows, local-first, đúng project, k
 | G1 Đảo Số code | Codex after Local failures | Implemented / tests passed | examples/dao-so and registered F:/Projects/AI-PROJECTS/games/dao-so. Addition0–19,12 steps, immutable rules, no student data |
 | G2 Đảo Số runtime | Codex QA | Chrome journey passed; final recheck in progress | Wrong stays current island; 12 correct through13 attempts; Enter/reset/locked repeat; 400px no overflow; source/asset200, favicon404 corrected |
 | G3 appearance / 3D | User / ChatGPT MCP | Pending | SVG technically checked, user appearance approval outstanding. GLB explicitly pending in manifest/brief |
-| R1 final kit/Git/CI | Codex release | CI repair in progress | Candidate8baba5e pushed, remote SHA matched,126 kit hashes verified. Hosted run46380805384 found preview root path spelling rejection on Windows; replace string realpath comparison with ancestor link metadata, rerun tests/package/CI |
+| R1 final kit/Git/CI | Codex release | Candidate published / CI passed | Codecdb0824 pushed, remote SHA matched. Full local regression and126 extracted kit hashes passed. Hosted run46381092295 success including offline checks, npm ci/SDK test, kit build/upload. This is candidate publication, not3D/production acceptance |
 
 ## Checkpoint and handoff
 
