@@ -1,6 +1,6 @@
 # Web HUB AI — triển khai và vận hành
 
-Bản hiện tại 0.4 có coding workflow, auto-repair/apply theo lựa chọn, source/board editor, encrypted API setup và web starter/preview. Quy trình sử dụng hiện hành: [HUB-OPERATIONS.vi.md](HUB-OPERATIONS.vi.md). Các ghi nhận smoke 0.3 bên dưới là lịch sử, không thay trạng thái nghiệm thu mới nhất trong WORK-BOARD.md.
+Bản candidate0.6 có Local Agent MCP/browser giới hạn, coding workflow, auto-repair/apply theo lựa chọn, source/board editor, encrypted API setup, web starter/preview và mẫu Đảo Số có tests/asset manifest. Quy trình sử dụng hiện hành: [HUB-OPERATIONS.vi.md](HUB-OPERATIONS.vi.md). Các ghi nhận smoke 0.3/0.4 bên dưới là lịch sử, không thay trạng thái nghiệm thu mới nhất trong WORK-BOARD.md.
 
 ## Mở HUB
 
@@ -75,5 +75,7 @@ API GET /api/state lấy snapshot; POST /api/jobs nhận chat/task/stage/workflo
 Nguồn giao thức: [OpenAI text/Responses](https://developers.openai.com/api/docs/guides/text), [Antigravity headless](https://antigravity.google/docs/cli/headless/), [CLI flags và permission settings](https://antigravity.google/docs/cli/reference/).
 
 ## Những phần chưa tự động hoàn toàn
+
+Chế độ **AI Local · Agent công cụ** đã có runtime riêng, dùng MCP stdio trực tiếp và Chrome phiên riêng theo capability được cấp. Chat thường vẫn chỉ hỏi đáp. Cài máy mới, giới hạn quyền và kiểm thử: [LOCAL-AGENT.vi.md](LOCAL-AGENT.vi.md). Hiện MCP chỉ đọc status; không coi đây là quyền tạo asset/execute code không giới hạn.
 
 Không có cầu tự động mang toàn bộ MCP cloud từ tài khoản ChatGPT vào HUB. Đã có vòng code staging → Codex review → apply/tests và tối đa hai vòng repair theo lựa chọn trước khi giao việc. Chat không tự triển khai; deploy/publication vẫn cần quyền và release gates riêng. Không có multi-user auth, scheduler, chat streaming token hay kết nối trực tiếp vào chat desktop đang mở. Tiến trình hiển thị ở mức job/board thực, không suy đoán phần trăm model. Thiếu key/đăng nhập hoặc QA Chrome là blocker thực, không phải trạng thái thành công.

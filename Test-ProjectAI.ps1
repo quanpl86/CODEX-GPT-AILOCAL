@@ -22,8 +22,14 @@ foreach($relative in @(Get-Content "$PSScriptRoot/kit-files.json" -Raw|ConvertFr
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot $relative) -Destination $target
     if((Get-FileHash -LiteralPath $target).Hash -ne (Get-FileHash -LiteralPath (Join-Path $PSScriptRoot $relative)).Hash){throw 'Test fixture source hash mismatch'}
 }
-& node --test "$webFixture/web/hub.test.mjs" "$webFixture/web/workflow.test.mjs" "$webFixture/web/provider-settings.test.mjs" "$webFixture/web/preview.test.mjs" "$webFixture/web/request-journal.test.mjs" "$webFixture/web/admissions.test.mjs"
+& node --test "$webFixture/web/hub.test.mjs" "$webFixture/web/workflow.test.mjs" "$webFixture/web/provider-settings.test.mjs" "$webFixture/web/preview.test.mjs" "$webFixture/web/request-journal.test.mjs" "$webFixture/web/admissions.test.mjs" "$webFixture/examples/dao-so/tests/game.test.mjs"
 if($LASTEXITCODE -ne 0){throw 'Web HUB tests failed'}
+& node --test "$webFixture/agent/loop.test.mjs" "$webFixture/agent/browser-guard.test.mjs"
+if($LASTEXITCODE -ne 0){throw 'Local Agent boundary tests failed'}
+foreach($module in @('agent/runtime.mjs','agent/mcp.mjs','web/public/agent-ui.js')){
+    & node --check (Join-Path $PSScriptRoot $module)
+    if($LASTEXITCODE -ne 0){throw "Agent syntax failed: $module"}
+}
 & node --check "$PSScriptRoot/web/public/app.js"
 if($LASTEXITCODE -ne 0){throw 'Web UI syntax check failed'}
 Write-Output 'All offline checks passed. This does not run live model inference, application MCPs or hosted CI.'

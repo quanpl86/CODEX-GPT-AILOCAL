@@ -47,7 +47,7 @@ function Get-VerifiedProposal($project,$proposalPath,$sha,$afterApply=$false,$ap
     @{sha256=$sha;changes=$changes}
 }
 function Assert-PromptFile($file){
-    if($file -match '(?i)(^|[/\\])(\.env[^/\\]*|\.mcp\.json|auth\.json|credentials[^/\\]*|secrets[^/\\]*|integrations\.json|projects\.json|web-config\.json|web-state|\.service-state|\.aws|\.azure|\.ssh|\.gnupg|node_modules)([/\\]|$)|\.(dpapi|pem|key|pfx)$'){throw 'Secret/runtime files cannot be sent to the model'}
+    if($file -match '(?i)(^|[/\\])(\.env[^/\\]*|\.mcp\.json|auth\.json|credentials[^/\\]*|secrets[^/\\]*|integrations\.json|projects\.json|web-config\.json|agent-config\.json|web-state|\.service-state|\.aws|\.azure|\.ssh|\.gnupg|node_modules)([/\\]|$)|\.(dpapi|pem|key|pfx)$'){throw 'Secret/runtime files cannot be sent to the model'}
 }
 try {
     $result=switch($r.action){
@@ -119,6 +119,12 @@ try {
             if((Get-ProjectFileHash $file) -ne $r.sha256){throw 'Board changed; reload before saving'}
             [IO.File]::WriteAllText($file,$r.content,[Text.UTF8Encoding]::new($false))
             @{saved=$true;sha256=(Get-FileHash -LiteralPath $file).Hash;author='user-via-hub';evidence='User-authored board update; not independent test verification'}
+        }
+        'agentTurn' {
+            $p=& "$hub/Resolve-HubProject.ps1" -ProjectId $r.project -RegistryPath $RegistryPath
+            if('local' -notin $p.agents){throw 'Local AI is not registered'}
+            $schema=$r.schema|ConvertTo-Json -Depth 20|ConvertFrom-Json -AsHashtable
+            & "$hub/Ask-Local.ps1" -Task web -Prompt $r.prompt -MaxTokens 1024 -TimeoutSec 120 -DisableThinking -PassThru -ResponseSchema $schema
         }
         'local' {
             $p=& "$hub/Resolve-HubProject.ps1" -ProjectId $r.project -RegistryPath $RegistryPath

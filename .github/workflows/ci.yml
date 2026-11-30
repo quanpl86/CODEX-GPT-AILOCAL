@@ -21,6 +21,13 @@ jobs:
       - name: Run offline checks
         shell: pwsh
         run: ./Test-ProjectAI.ps1
+      - name: Install pinned agent dependencies and verify MCP SDK
+        shell: pwsh
+        run: |
+          npm ci --prefix agent --ignore-scripts
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node --test agent/mcp.integration.test.mjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Build allowlisted deployment kit
         shell: pwsh
         run: ./New-DeploymentPackage.ps1

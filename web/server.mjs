@@ -18,8 +18,9 @@ const providerSettings=new ProviderSettings(stateDir);
 const previews=new Previews(stateDir);
 const requestJournal=new RequestJournal(stateDir);
 const admissionCoordinator=new Admissions(requestJournal);
-const assets=new Map([['/','index.html'],['/app.js','app.js'],['/labels.js','labels.js'],['/style.css','style.css'],['/favicon.svg','favicon.svg']]);
+const assets=new Map([['/','index.html'],['/app.js','app.js'],['/labels.js','labels.js'],['/style.css','style.css'],['/favicon.svg','favicon.svg'],['/favicon.ico','favicon.svg']]);
 const agents=['local','codex','chatgpt','antigravity'];
+assets.set('/agent-ui.js','agent-ui.js');
 const csrf=randomBytes(32).toString('hex');
 let busy=false;
 let admissions=0;
@@ -108,6 +109,10 @@ async function execute(job){
       if(['previewStart','previewStop'].includes(job.action)){
         const context=await bridge({action:'context',project:job.project,agent:'codex'});
         job.result=job.action==='previewStart'?await previews.start(context):await previews.stop(context);
+      }else if(job.action==='agent'){
+        const {runProjectAgent}=await import('../agent/runtime.mjs');
+        job.timeline=[];
+        job.result=await runProjectAgent(job,{bridge,previews,onEvent:async event=>{job.timeline.push({...event,at:new Date().toISOString()});await save(job);}});
       }else job.result=job.action==='chat'?await chat(job):await bridge(job.request);
       job.status='completed';
     }
@@ -144,13 +149,21 @@ async function loadJob(id){
   const job=validateStoredJob(JSON.parse(await readFile(file,'utf8')),id);if(job.action!=='workflow')throw new Error('Not a coding workflow');return job;
 }
 function validate(body){
-  const action=choice(body.action,['chat','task','stage','workflow','createProject','service','board','previewStart','previewStop']);
+  const action=choice(body.action,['chat','agent','task','stage','workflow','createProject','service','board','previewStart','previewStop']);
   if(action==='service')return {action,service:choice(body.service,['ollama','blender','blockbench','godot'])};
   const request={action,project:project(body.project)};
   if(['previewStart','previewStop'].includes(action))return request;
   if(action==='board')return {...request,content:text(body.content,12000),sha256:text(body.sha256,64)};
   if(action==='createProject')return {...request,kind:choice(body.kind,['web','games','apps','media','learning']),goal:text(body.goal,2000),template:choice(body.template||'none',['none','vanilla-web'])};
   request.message=text(body.message);request.agent=choice(body.agent,agents);
+  if(action==='agent'){
+    if(request.agent!=='local')throw new Error('Agent runtime belongs to local AI');
+    request.message=text(body.message,4000);
+    if(!Array.isArray(body.capabilities)||!body.capabilities.length||body.capabilities.length>4)throw new Error('Select 1–4 capabilities');
+    request.capabilities=[...new Set(body.capabilities.map(c=>choice(c,['files','blender','blockbench','browser'])))];
+    if(!Array.isArray(body.files)||body.files.length>5)throw new Error('Select up to 5 files');
+    request.files=body.files.map(f=>{const v=text(f,180);if(v.includes('..')||v.includes(':')||v.startsWith('/')||v.startsWith('\\'))throw new Error('Relative project files required');return v;});
+  }
   if(action==='stage'||action==='workflow'){
     if(request.agent!=='local')throw new Error('Staged implementation belongs to local AI');
     if(!Array.isArray(body.files)||!body.files.length||body.files.length>5)throw new Error('Provide 1–5 allowed relative files');

@@ -1,4 +1,4 @@
-# Vận hành HUB AI 0.4
+# Vận hành HUB AI 0.6
 
 ## Mở và chọn đúng nơi làm việc
 
@@ -58,3 +58,13 @@ Restart đánh dấu mọi lượt queued/running cũ là interrupted, kể cả
 Chạy Test-ProjectAI.ps1: tests web dùng bản sao allowlist có SHA trùng source để không trộn job fixture vào HUB đang dùng. Bộ kiểm thử không tự tải model hoặc gọi cloud có tính phí. Cần nghiệm thu Chrome ngoài source cuối, rồi New-DeploymentPackage.ps1. Kit không có registry thật, credentials, lịch sử hoặc weights. Commit/push/remote SHA/CI là các gate riêng.
 
 Giới hạn cần giữ rõ: chưa có multi-user/production auth, không scheduler/background agent bất kỳ, không shell tùy ý, không auto-import mọi MCP cloud của tài khoản ChatGPT, không tự xác nhận appearance/credentials thay người dùng. Không có bảo đảm “100% mọi công việc”; từng tác vụ chỉ hoàn tất khi acceptance và bằng chứng tương ứng đạt.
+
+## Dự án mẫu Đảo Số và triển khai lại
+
+Trên máy hiện tại, chọn `dao-so` trong Dự án & kế hoạch → Chạy preview → Mở preview. Game dùng phép cộng trong 19 qua 12 bước, không gọi AI lúc chơi. Mã mẫu portable ở `examples/dao-so`, gồm engine/test, UI, shared tokens, SVG source/export và manifest. Source 3D vẫn pending nếu MCP trả429; không lấy hiệu ứng đổ bóng CSS làm bằng chứng asset3D.
+
+Agent cài sang một project mới: đọc AGENTS/TEAM-CONTRACT/HUB-ARCHITECTURE; chọn ID mới, chạy New-ManagedProject với nhóm games và template vanilla-web; resolve lại đúng ID; đọc AGENTS và project.json của đích. Chỉ sau đó copy các file tương đối trong examples/dao-so vào root mới. Không copy registry, project.json, AGENTS, WORK-BOARD, credentials hoặc C2C của dự án khác; không áp mẫu lên repository đang có nếu chưa có task migration riêng. Chạy `node --test tests/game.test.mjs`, đối chiếu source/export hashes, chạy preview và nghiệm thu Chrome. Cập nhật board của project mới theo bằng chứng thật, không sao chép trạng thái QA cũ.
+
+Mỗi thay đổi tiếp theo vẫn giao file/acceptance cụ thể cho Local qua staging; Codex review đúng SHA rồi test. Không cần gọi ChatGPT cho từng sửa nhỏ. ChatGPT review milestone và vận hành MCP asset khi kết nối live đúng app/project. Xem `art/briefs/explorer-3d.md` và `assets.manifest.json`; chỉ promote asset sau technical QA và user duyệt hình thức.
+
+Giao diện ChatGPT hiện tại: Plugin → Thêm → Thêm server MCP tùy chỉnh. Dùng đúng tên connector workspace và địa chỉ lấy từ C2C trên máy, OAuth, ghép mã ngắn hạn khi form xuất hiện. Không commit địa chỉ tạm/mã/token vào guide. Khi địa chỉ cũ hết hiệu lực, xác minh đúng connector trước khi thay; không xóa connector của dự án khác. Không coi OAuth accepted là đã đọc đúng workspace: cần workspace_info và đọc file thật, rồi lưu checkpoint Project/chat đã xác minh.

@@ -8,11 +8,13 @@ Mô hình vận hành: **ChatGPT lập kế hoạch; AI local viết mã; Codex 
 |---|---|---|
 | Người dùng / Product owner | Chốt mục tiêu, ưu tiên, thương hiệu, quyền truy cập và triển khai | Không cần lặp lại phê duyệt đã có |
 | ChatGPT / Planner & reviewer | Plan/phase, nội dung, kiến trúc, review mốc lớn; MCP đúng nhiệm vụ | Ghi mã cùng lúc với local/Codex; sửa app/project ngoài brief |
-| AI local / Implementer | Viết file đầy đủ theo allowlist, test/refactor, sửa theo report | Shell, MCP, Git, deploy, tự đổi phạm vi hoặc tự tuyên bố tests đạt |
+| AI local / Implementer | Viết file theo allowlist, test/refactor, sửa theo report; Agent mode gọi tool do host cấp theo task | Shell, MCP ngoài allowlist, Git, deploy, tự đổi phạm vi hoặc tự tuyên bố tests đạt |
 | Codex / Delivery & QA owner | Chuẩn bị task, review patch, áp dụng, chạy tests/Chrome, report vòng sửa, Git/CI | Bỏ qua review để áp dụng mã local; tự báo production-ready thiếu bằng chứng |
 | App MCP / Asset or scene operator | Thao tác đúng app, scene/asset/output được giao | Đổi project global, sửa file đang có writer khác, thay source ngoài phạm vi |
 
 Ranh giới được hỗ trợ bằng C2C workspace chỉ đọc, JSON schema + allowlist cho output local, vùng staging, kiểm tra hash trước apply, sandbox và quyền của công cụ. File hướng dẫn không thể bảo đảm tuyệt đối rằng mọi agent bên ngoài sẽ tuân thủ; quyền thực tế của từng client vẫn phải kiểm tra.
+
+Người dùng đã cấp phép bổ sung Local Agent dùng MCP/browser. Chế độ này tách khỏi chat và viết mã: host kiểm tra project, capability, đối số, ngân sách; MCP hiện chỉ đọc status, Chrome dùng phiên riêng và preview đúng project. Không suy ra quyền sửa scene từ quyền status. Viết source vẫn qua proposal/review/apply. Chi tiết: docs/LOCAL-AGENT.vi.md.
 
 ## Điều phối theo độ khó/rủi ro
 

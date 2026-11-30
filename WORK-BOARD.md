@@ -1,28 +1,30 @@
-# WORK BOARD — HUB AI 0.4.0 candidate
+# WORK BOARD — HUB AI 0.6.0 candidate
 
-Mục tiêu: HUB single-user trên Windows, local-first, đúng project, có review và bằng chứng. Chủ sở hữu tích hợp/QA/Git: Codex. Bản source được publish để theo dõi/CI; chưa chứng nhận production hoặc 100% mọi tác vụ.
+Mục tiêu: vận hành HUB single-user Windows, local-first, đúng project, kiểm thử thật; không tuyên bố 100% mọi công việc hoặc production khi asset/provider chưa nghiệm thu.
 
-| Phase / task | Owner | Trạng thái | Bằng chứng / hành động tiếp |
+| Task / phase | Owner | Trạng thái | Evidence / next action |
 |---|---|---|---|
-| A: Project registry, workspace và starter vanilla-web | Codex integration | Implemented / tested | ManagedProjects + Test-ManagedProjects; F:/Projects/AI-PROJECTS/{web,games,apps,media,learning} |
-| B: Local viết → Codex review → SHA apply → checks/repair | Local implementer / Codex QA | Implemented / runtime exercised | Hai smoke workflow; round giới hạn, không chạy lệnh model gợi ý |
-| C: Queue, retry, recovery, secrets và source boundary | Codex security | Tests passed | Durable request journal; same-request concurrent admission; atomic receipt/rollback; tamper/stale/private-file tests |
-| D: Web chat, reports, timeline, source, board, preview, provider setup | Codex integration | Implemented | Preview riêng origin; DPAPI; hỏi đáp tách triển khai; không arbitrary shell |
-| E: Offline regression | Codex QA | Passed | Test-ProjectAI.ps1: PowerShell suite và 19/19 Node tests; không inference/billing trong CI |
-| E: Chrome ngoài source cuối | Codex QA / user browser access | BLOCKED | Đã test draft, preview counter/reset, console và mobile trước các sửa cuối. Quyền Local browser use lại bị disabled; user báo bật nhưng công cụ vẫn từ chối. Không thay bằng headless/API |
-| E: Packaging / Git / hosted CI | Codex release | Candidate publication; gate riêng | Kit 98 file allowlist; SHA từng file đối chiếu source và test từ ZIP. Xem remote SHA/Actions của commit; không tạo production release/tag khi Chrome còn blocked |
+| L1 Local Agent / tool boundary | Codex security/integration | Implemented / tested | Direct MCP handshake: Blockbench86 tools, Blender12 tools. JSON allowlist, guarded inference, isolated Chrome; real cross-origin/redirect denial passed, no scene mutation/source writes |
+| L2 Local Agent actual operation | Local model / Codex QA | Live runs / Chrome / source review passed | Local called Blockbench, Blender, Chrome snapshot; 2 turns each. Chrome HUB job1c87fbfd completed, trace/reload/keyboard inspected. Native DevTools400px scrollWidth400. ChatGPT local_agent_06 APPROVE restricted runtime |
+| L3 Blender addon compatibility / cloud asset | Codex lifecycle / ChatGPT asset | Pending | Server2.4.0 reports addon1.8 protocol15 vs expected17, Blender5.2.1 LTS. Status works with fallback; do not mark mutation/export compatible. Unsaved scene preserved. Cloud429 remains separately unverified |
+| H1 queue/review/apply/recovery/security | Codex integration | Regression passed | Test-ProjectAI.ps1, HTTP/path/hash/receipt/junction/concurrency tests |
+| H2 Chrome desktop | Codex QA | Interaction passed | 2026-11-30 draft/flags/reload, required project, source scope, board save, preview lifecycle, keyboard, provider required validation |
+| H3 native mobile/network | Codex QA | Rendering checked; final recheck in progress | Native Chrome DevTools 400px, scrollWidth400. Network found favicon404 fixed; CSP retained. Final source recheck before commit |
+| I1 Codex | Codex adapter | Live reply verified | HUB_CODEX_OK with configured gpt-6-luna, no tools/provider change |
+| I2 Local implementer | MiMo → Codex fallback | Two rejected rounds, fallback tested | G1 proposals failed seed/Node test contract; neither applied. Report sent, then Codex implemented bounded part. /api/ps loaded models0 after runs |
+| I3 ChatGPT C2C | ChatGPT planner/reviewer | Workspace/source read verified | New read-only pairing by user approval, same AI-LOCAL/46b9932ae091. Existing Project/chat reused; hub_05 review returned BLOCKED only for remaining integration/evidence |
+| I4 Antigravity | Existing plan adapter | Live reply verified; isolation scope limited | CLI1.5.3 returned HUB_ANTIGRAVITY_OK. Not certified OS/tool isolation, no project write authority added |
+| I5 OpenAI API | User credentials | Optional / unconfigured | DPAPI form contract tested; no real key/model or paid call. Does not block Local/Codex/C2C |
+| A1 Blender/Blockbench | ChatGPT operator / Codex lifecycle | BLOCKED remote429 | Both clients return MCP SSE probe429; local_ready is not remote verification. No scene/project verified, no 3D/source export claimed. Godot binding unchanged |
+| G1 Đảo Số code | Codex after Local failures | Implemented / tests passed | examples/dao-so and registered F:/Projects/AI-PROJECTS/games/dao-so. Addition0–19,12 steps, immutable rules, no student data |
+| G2 Đảo Số runtime | Codex QA | Chrome journey passed; final recheck in progress | Wrong stays current island; 12 correct through13 attempts; Enter/reset/locked repeat; 400px no overflow; source/asset200, favicon404 corrected |
+| G3 appearance / 3D | User / ChatGPT MCP | Pending | SVG technically checked, user appearance approval outstanding. GLB explicitly pending in manifest/brief |
+| R1 final kit/Git/CI | Codex release | In progress | Package exact source, verify extracted kit, commit/push authorized, verify remote SHA and hosted run separately |
 
-## Runtime evidence 2026-11-08
+## Checkpoint and handoff
 
-- Local chat tiếng Việt hoạt động. Local MiMo thực sự viết greet proposal hai vòng nhưng sai Node test contract; Codex từ chối cả hai. Không áp dụng mã lỗi. Explicit fallback Codex tạo proposal, review mới approve/uiChanged=false, apply đúng SHA; 4/4 Node tests đạt. Nghiệm thu module pure-library qua API, không dùng làm bằng chứng UI HUB.
-- Score workflow: apply đúng SHA, 5/5 Node tests đạt; nghiệm thu non-UI đã ghi. Cả hai dự án smoke chỉ phục vụ QA, không phải sản phẩm người dùng.
-- CLI Codex adapter trả lời được; gpt-6-luna riêng cho HUB. Tắt remote plugins/apps/shell/tool pipe trong adapter; review độc lập các boundary không còn findings tại lượt review cuối (không phải chứng nhận bảo mật tuyệt đối).
-- Antigravity trả lời qua CLI plan mode; quyền tool/OS isolation chưa được nghiệm thu. Không giao quyền tự ghi source cho adapter này.
-- OpenAI API: form key/model và DPAPI đã test bằng dummy key, chưa có key thật hoặc paid call. ChatGPT web/C2C hiện không có session active được xác minh; cần ghép lại đúng workspace, không suy ra từ plugin installed.
-- MCP: Blender/Blockbench/Godot tiếp tục dùng binding và asset handoff. Godot port/project cũ không tự đổi; installed/local-ready không bằng remote task verified.
+C2C task hub_05, existing AI-LOCAL Project/chat resumed; remote source reads confirmed. New connection uses same read-only scope and defaults to low-risk approval. Other project connectors untouched. Current remaining MCP task: verify read-only status after external429 resolves; then follow examples/dao-so/art/briefs/explorer-3d.md, never overwrite an unrelated scene. User handles credentials/appearance. No public unauthenticated app tunnel created as a workaround.
 
-## Handoff còn lại
+C2C local_agent_06 iteration1: ChatGPT source-review APPROVE, no blocking corrections for restricted read/status/preview runtime. This does not approve asset mutation or production. Final test/package evidence: docs/qa/LOCAL-AGENT-06.vi.md. C2C optional sandbox-allow was rejected by automatic approval review; existing doctor already green, no permission expansion performed or needed.
 
-Task: final Chrome acceptance. Owner: Codex QA khi quyền browser có hiệu lực. Scope: đúng source candidate, project placeholder/không chọn sai project, draft + hai auto flags, workflow checks/accept, source/board optimistic save, preview start/reuse/stop, provider validation không key thật, responsive/keyboard/console/network. Evidence: screenshot + steps/expected/actual. Không sửa trạng thái production hoặc ghi UI passed trước gate này.
-
-Vận hành và cài cho dự án khác: docs/HUB-OPERATIONS.vi.md, docs/HUB-WEB.vi.md, docs/HUB-ACCEPTANCE.vi.md. Quy tắc kỹ thuật: AGENTS.md và docs/TEAM-CONTRACT.vi.md.
+Test execution evidence and deployment instructions: docs/qa/HUB-05.vi.md and docs/HUB-OPERATIONS.vi.md. Source/app artifacts are distinct from global client permissions. Publication candidate does not mark 3D or all integrations accepted.

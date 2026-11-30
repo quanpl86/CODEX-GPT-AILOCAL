@@ -69,10 +69,12 @@ Installer ghép AGENTS.md và tạo `.ai-local`, không ghi đè config khác bi
 ```
 
 GitHub Actions chạy tests offline trên Windows và tạo kit allowlist kèm checksum, không yêu cầu GPU/đăng nhập. Actions pin full SHA, token read-only. Chưa có service/hosting target nên chưa có deploy production. Push, CI xanh và deploy là ba trạng thái riêng.
-# Web HUB AI 0.4
+# Web HUB AI 0.6
 
 Mở `Open-Hub.cmd` hoặc chạy `pwsh -NoProfile -File Start-HubWeb.ps1`, sau đó truy cập `http://127.0.0.1:8765`.
 Quản lý dự án/board, hỏi đáp AI, tạo task bàn giao, local code staging và xem báo cáo. Hướng dẫn đầy đủ: [docs/HUB-WEB.vi.md](docs/HUB-WEB.vi.md).
 Workflow: local staging → Codex review → apply/checks → repair có giới hạn → nghiệm thu có bằng chứng. Có web starter/preview, file/board viewer và API setup mã hóa. Xem [hướng dẫn vận hành](docs/HUB-OPERATIONS.vi.md). Có cấu hình chưa đồng nghĩa provider/MCP đã được nghiệm thu live.
 
-Trạng thái bản 0.4.0: candidate đã qua regression; final-source Chrome gate đang bị quyền Local browser use chặn. Chưa production release. Các kết nối cần key/pairing được ghi riêng trong [WORK-BOARD.md](WORK-BOARD.md).
+Bản 0.5.0 bổ sung [board game Đảo Số](examples/dao-so/README.md), tests/asset manifest, nghiệm thu Chrome và kết nối ChatGPT đã ghép lại. Trạng thái từng gate và phần MCP 3D còn bị chặn xem [WORK-BOARD.md](WORK-BOARD.md). Chưa production release hoặc hệ thống tự động mọi loại tác vụ.
+
+Bản candidate0.6.0 có **AI Local · Agent công cụ**: model chọn tool MCP status, đọc file allowlist và mở Chrome riêng cho preview dự án. Cài và dùng theo [LOCAL-AGENT.vi.md](docs/LOCAL-AGENT.vi.md); [bằng chứng kiểm thử](docs/qa/LOCAL-AGENT-06.vi.md). Tạo/sửa asset3D chưa được mở trong runtime này.

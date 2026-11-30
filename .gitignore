@@ -18,3 +18,5 @@ hub/projects.json.lock
 hub/tasks/
 hub/web-state/
 hub/web-config.json
+node_modules/
+hub/agent-config.json

@@ -68,10 +68,16 @@ test('HTTP rejects cross-origin, host spoof, traversal, missing CSRF and bad pay
   assert.ok(isolated.reportWarnings.length>=2);assert.equal(isolated.history.some(j=>j.id===damagedId||j.id===oversizedId),false);assert.equal(await readFile(damaged,'utf8'),'{damaged-fixture');
   assert.equal((await fetch(url+'/api/jobs',{method:'POST',headers,body:JSON.stringify({action:'shell',command:'whoami'})})).status,400);
   assert.equal((await fetch(url+'/api/jobs',{method:'POST',headers,body:JSON.stringify({action:'chat',project:'../other',agent:'local',message:'x'})})).status,400);
+  for(const override of [{agent:'codex'},{capabilities:['shell']},{capabilities:[]},{files:['../secret']},{files:['C:/secret']}]){
+    const request={action:'agent',project:'fixture',agent:'local',message:'Read status',capabilities:['blockbench'],files:[],...override};
+    assert.equal((await fetch(url+'/api/jobs',{method:'POST',headers,body:JSON.stringify(request)})).status,400);
+  }
+  const agentModule=await fetch(url+'/agent-ui.js');assert.equal(agentModule.status,200);
   assert.equal((await fetch(url+'/api/jobs',{method:'POST',headers,body:'x'.repeat(17000)})).status,413);
   const invalid=await fetch(url+'/api/settings/openai',{method:'POST',headers,body:'{"key":"fake-sensitive-marker" BROKEN'});assert.equal(invalid.status,400);assert.equal((await invalid.text()).includes('fake-sensitive-marker'),false);
   const page=await fetch(url);assert.ok(page.headers.get('content-security-policy').includes("frame-ancestors 'none'"));
   assert.ok((await page.text()).includes('HUB AI'));
+  const favicon=await fetch(url+'/favicon.ico');assert.equal(favicon.status,200);assert.equal(favicon.headers.get('content-type'),'image/svg+xml');
   assert.equal((await fetch(url+'/api/jobs',{method:'POST',headers,body:JSON.stringify({action:'stage',project:'ai-local',agent:'local',message:'x',files:['../escape'],domain:'web',complexity:'low',risk:'low'})})).status,400);
   const valid={action:'service',service:'ollama'};
   const keyed={...headers,'X-Hub-Request':'12345678-1234-1234-1234-123456789abc'};

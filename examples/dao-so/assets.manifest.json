@@ -1,0 +1,27 @@
+{
+  "pending": [
+    {
+      "export": "public/assets/3d/explorer-3d/",
+      "status": "blocked_remote_429",
+      "budget": "GLB <250 KiB, <1500 triangles",
+      "pivot": "base center",
+      "paidAPI": false,
+      "source": "art/source/blender/explorer-3d/",
+      "writer": "ChatGPT via verified Blender/Blockbench MCP",
+      "id": "explorer-3d",
+      "units": "meters"
+    }
+  ],
+  "schemaVersion": 1,
+  "assets": [
+    {
+      "author": "Codex, original geometric SVG",
+      "license": "CC0-1.0",
+      "url": "./public/assets/2d/explorer.svg",
+      "status": "technical_ready_visual_review_pending",
+      "id": "explorer",
+      "source": "art/source/svg/explorer.svg",
+      "sha256": "353D284F64D6E72A79DDE0C5DAFA8BF925C232B97333AA7A7C63C1E7EDB21CB8"
+    }
+  ]
+}

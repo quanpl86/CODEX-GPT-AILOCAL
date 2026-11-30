@@ -1,0 +1,82 @@
+{
+  "notVerified": [
+    "user visual approval",
+    "3D source/export/import",
+    "all-client tool/OS isolation",
+    "production deployment"
+  ],
+  "sourceFiles": [
+    {
+      "childMatches": true,
+      "sha256": "C44D8F63C7765E5FFED1F373B61872B24CF06B5CBB8AAF6A3A52230C3B7D8034",
+      "file": "assets.manifest.json"
+    },
+    {
+      "childMatches": true,
+      "sha256": "BE832879A223F0027F44EC5FA555202E98708D63DB0120DD0F368E6DC201708A",
+      "file": "index.html"
+    },
+    {
+      "childMatches": true,
+      "sha256": "ECCE78B502E2864DAEE424ACA86CD2B9CD50226D21F1959FAF1151A8EA050A9C",
+      "file": "README.md"
+    },
+    {
+      "childMatches": true,
+      "sha256": "C58B5259FD21703C0AE1D8D561B563B06A5A860AA4539DC5A90056E50E3A34E3",
+      "file": "styles.css"
+    },
+    {
+      "childMatches": true,
+      "sha256": "BC4B4DA3D637D100E9ED14B59BB25127E95F1D8C32757D431A8E41CAB44B1033",
+      "file": "src/game.mjs"
+    },
+    {
+      "childMatches": true,
+      "sha256": "7EE44EB47D452581132E860F88A10BA302B6C5CB65B5F70FFCD8DAFE474A2C1D",
+      "file": "src/main.js"
+    },
+    {
+      "childMatches": true,
+      "sha256": "CD712EF63B7CA9A374648D281F516707117DE995C947E94361F6A977555B2DCE",
+      "file": "src/tokens.css"
+    },
+    {
+      "childMatches": true,
+      "sha256": "353D284F64D6E72A79DDE0C5DAFA8BF925C232B97333AA7A7C63C1E7EDB21CB8",
+      "file": "public/assets/2d/explorer.svg"
+    },
+    {
+      "childMatches": true,
+      "sha256": "AB83B65581D0C8A260386E918C1055440755E0309875982FD7308173A1B3B2CC",
+      "file": "tests/game.test.mjs"
+    },
+    {
+      "childMatches": true,
+      "sha256": "353D284F64D6E72A79DDE0C5DAFA8BF925C232B97333AA7A7C63C1E7EDB21CB8",
+      "file": "art/source/svg/explorer.svg"
+    },
+    {
+      "childMatches": true,
+      "sha256": "19D0BADBC9D2F6A765B2EB9476C3ECA30E0D7931D51640F588FFB33338A023FB",
+      "file": "art/briefs/explorer-3d.md"
+    }
+  ],
+  "integrations": {
+    "local": "two rejected rounds;0loaded models afterward",
+    "codex": "HUB_CODEX_OK",
+    "antigravity": "HUB_ANTIGRAVITY_OK,CLI1.5.3",
+    "assetMcp": "Blender/Blockbench429 in Codex and ChatGPT",
+    "openaiAPI": "no real key/model or paid request",
+    "chatgpt": "AI-LOCAL/46b9932ae091 verified through replaced read-only connector"
+  },
+  "version": "0.5.0",
+  "projectId": "dao-so",
+  "checks": {
+    "browser": "External Chrome,12 correct/13 attempts,reset,Enter;400px scrollWidth400",
+    "game": "7 Node tests passed; included in toolkit suite",
+    "sourceComparison": "portable sample equals registered child project",
+    "toolkit": "Test-ProjectAI.ps1 exit0,26 Node tests plus PowerShell"
+  },
+  "date": "2026-11-30"
+}

@@ -1,4 +1,5 @@
 import {agentLabels,statusLabels} from './labels.js';
+import {mountAgentUI} from './agent-ui.js';
 const $=id=>document.getElementById(id);
 let state,loading=false,chatKey='',boardSha='',boardEditingProject='',sourceSelection=null,pendingRequest=null,workflowKey='',draftRestored=false;
 const verificationDrafts=new Map();
@@ -40,7 +41,7 @@ function render(){
   $('preview-link').replaceChildren();if(preview?.action==='previewStart'&&/^http:\/\/127\.0\.0\.1:\d+$/.test(preview.result?.url||'')){const a=node('a','Mở preview trên Chrome ↗');a.href=preview.result.url;a.target='_blank';a.rel='noopener';$('preview-link').append(a);}
   const nextWorkflowKey=JSON.stringify([state.history.filter(r=>r.action==='workflow'),state.busy]);
   if(workflowKey!==nextWorkflowKey){workflowKey=nextWorkflowKey;$('workflow-list').replaceChildren(...state.history.filter(r=>r.action==='workflow').map(workflowCard));}
-  $('report-list').replaceChildren(...state.history.map(r=>{const d=document.createElement('details');d.dataset.id=r.id;d.open=opened.has(r.id);d.append(node('summary',`${statuses[r.status]||r.status} · ${r.action} · ${r.project||r.service} · ${new Date(r.created).toLocaleString('vi-VN')}`),node('pre',r.error||JSON.stringify(r.result||{message:r.message},null,2)));return d;}));
+  $('report-list').replaceChildren(...state.history.map(r=>{const d=document.createElement('details');d.dataset.id=r.id;d.open=opened.has(r.id);d.append(node('summary',`${statuses[r.status]||r.status} · ${r.action} · ${r.project||r.service} · ${new Date(r.created).toLocaleString('vi-VN')}`));if(r.action==='agent'){const timeline=node('ol','','timeline');for(const event of r.timeline||[])timeline.append(node('li',`${new Date(event.at).toLocaleTimeString('vi-VN')} · ${event.note}`));d.append(timeline,node('p','Trace ghi thao tác tool thật; nội dung model cần được đối chiếu, không tự xác nhận QA.'));}d.append(node('pre',r.error||JSON.stringify(r.result||{message:r.message},null,2)));return d;}));
   if(!state.history.length)$('report-list').append(node('p','Chưa có lượt chạy.'));
   $('task-list').replaceChildren(...(state.tasks||[]).map(t=>{const d=document.createElement('details');d.dataset.id=t.id;d.open=opened.has(t.id);d.append(node('summary',`${t.project.id} · ${t.goal} · ${t.status}`),node('pre',JSON.stringify(t,null,2)));return d;}));
   if(!state.tasks?.length)$('task-list').append(node('p','Chưa có nhiệm vụ bàn giao.'));
@@ -95,6 +96,7 @@ async function submit(body){
   try{const r=await fetch('/api/jobs',{method:'POST',headers:{'Content-Type':'application/json','X-Hub-CSRF':state.csrf,'X-Hub-Request':pendingRequest.key},body:payload});const data=await r.json();if(!r.ok)throw new Error(data.error);pendingRequest=null;$('notice').textContent='Đã xếp hàng. HUB xử lý lần lượt; xem Công việc & báo cáo.';await refresh();}catch(e){$('notice').textContent=e.message;}
 }
 function selection(){return {project:$('project').value,agent:$('agent').value,message:$('message').value};}
+mountAgentUI(submit);
 async function readProject(file,projectId=$('board-project').value){const params=new URLSearchParams({project:projectId});if(file)params.set('file',file);const response=await fetch(`/api/project?${params}`);const result=await response.json();if(!response.ok)throw new Error(result.error);return result;}
 $('load-files').onclick=async()=>{try{const projectId=$('board-project').value;const result=await readProject(undefined,projectId);if(projectId!==$('board-project').value)return;$('source-list').replaceChildren(...result.files.map(file=>{const b=node('button',file.path,'file-button');b.type='button';b.onclick=async()=>{try{const doc=await readProject(file.path,projectId);if(projectId!==$('board-project').value)return;sourceSelection={project:projectId,path:doc.path};$('source-path').textContent=doc.path;$('source-content').textContent=doc.content;$('add-file').disabled=false;}catch(e){$('notice').textContent=e.message;}};return b;}));}catch(e){$('notice').textContent=e.message;}};
 $('add-file').onclick=()=>{if(!sourceSelection)return;$('project').value=sourceSelection.project;const files=new Set($('allowed-files').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean));files.add(sourceSelection.path);$('allowed-files').value=[...files].join('\n');$('notice').textContent=`Đã thêm ${sourceSelection.path} vào phạm vi của ${sourceSelection.project}.`;};
